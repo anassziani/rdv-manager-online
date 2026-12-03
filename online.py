@@ -112,6 +112,9 @@ def visible(db, user):
 def authorize():
     if request.method == 'POST':
         origin = os.environ.get('RDV_ORIGIN') or os.environ.get('RENDER_EXTERNAL_URL')
+        railway_domain = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
+        if not origin and railway_domain:
+            origin = f'https://{railway_domain}'
         if not origin or request.headers.get('Origin') != origin or not request.is_json:
             abort(403)
         if not isinstance(request.get_json(), dict):
@@ -163,8 +166,17 @@ def invalid(error):
 
 @app.get('/health')
 def health():
-    with connect() as db:
-        db.execute('SELECT id FROM workspace WHERE id = 1')
+    if not os.environ.get('DATABASE_URL', '').strip():
+        return {'ok': False, 'reason': 'database_config_missing'}, 503
+    try:
+        with connect() as db:
+            initialized = db.execute('SELECT id FROM workspace WHERE id = 1').fetchone()
+    except psycopg.errors.UndefinedTable:
+        return {'ok': False, 'reason': 'database_schema_missing'}, 503
+    except (psycopg.Error, ValueError):
+        return {'ok': False, 'reason': 'database_unavailable'}, 503
+    if not initialized:
+        return {'ok': False, 'reason': 'database_schema_missing'}, 503
     return {'ok': True}
 
 
