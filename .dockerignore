@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!requirements.txt
+!online.py
+!legacy.py
+!manage.py
+!schema.sql
+!index.html
+!login.html
+!flags/
+!flags/**

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: rdv-manager
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    dockerCommand: /bin/sh -c 'exec waitress-serve --listen=0.0.0.0:$PORT --threads=12 online:app'
+    envVars:
+      - key: RDV_DB_SCHEMA
+        value: rdv
+      - key: RDV_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: AWS_DEFAULT_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false

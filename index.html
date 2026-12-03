@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RDV — Votre agenda visa</title>
+<style>
+:root{--ink:#183332;--muted:#778783;--green:#167663;--line:#e0e8e3;--bg:#f4f6f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #84cbb9;outline-offset:3px}.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}aside{padding:32px 22px;background:#143e38;color:white;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.logo{font-size:31px;font-weight:800;letter-spacing:-1.5px}.logo span{color:#b6d4a4}.tagline{font-size:12px;color:#b4cdc4;margin:6px 0 40px}.navlabel{font-size:10px;letter-spacing:2px;color:#9bbab0;margin:22px 10px 12px}.nav{display:flex;align-items:center;gap:10px;width:100%;padding:12px 13px;background:none;border:0;border-radius:9px;color:#c6d8d0;text-align:left;margin-bottom:5px}.nav.active{background:#31584b;color:white}.nav .count{margin-left:auto;font-size:11px;background:#ffffff15;border-radius:5px;padding:2px 6px}.countries{display:flex;flex-direction:column}.country{display:flex;align-items:center;gap:10px;white-space:nowrap}.flag{font-size:22px;line-height:1}.flagimg{width:27px;height:18px;object-fit:cover;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px #0001}.sidefoot{margin-top:auto;padding:25px 10px 0;color:#a8c5ba;font-size:12px;line-height:1.8}.statusdot{display:inline-block;width:7px;height:7px;background:#a7d8a0;border-radius:50%;margin-right:7px}main{padding:32px 40px;min-width:0;max-width:1800px;width:100%;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.topline strong{color:var(--ink)}.topline .local{background:#e6eee3;padding:7px 12px;border-radius:30px;color:#51704c}.intro{display:flex;justify-content:space-between;gap:20px;align-items:end;margin:32px 0 25px}h1{font-size:34px;letter-spacing:-1.2px;font-weight:650;margin:0 0 9px}p{margin:0;color:var(--muted);line-height:1.6}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{background:white;color:var(--ink);border:1px solid #d3ddd6;padding:11px 15px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12px}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.subtle{background:transparent}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:24px}.stat{background:#fff;border:1px solid var(--line);padding:18px 20px;border-radius:11px}.stat span{color:#6c7d73;font-size:12px}.stat strong{display:block;font-size:29px;margin-top:12px;letter-spacing:-.8px}.stat small{color:#87958b;font-size:11px;display:block;margin-top:5px}.drop{display:flex;align-items:center;gap:20px;padding:25px 28px;border:1px dashed #93b5a1;border-radius:12px;background:#edf3e8;margin-bottom:27px;cursor:pointer}.drop.over{background:#d5e8cd;border:2px dashed var(--green)}.dropicon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:white;color:var(--green);font-size:27px;flex:none}.drop h3{font-size:15px;margin:0 0 5px}.drop p{font-size:12px}.drop .btn{margin-left:auto;flex:none}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px}h2{font-size:18px;margin:0;font-weight:650}.tools{display:flex;gap:10px}.search{background:white;border:1px solid var(--line);padding:10px 13px;border-radius:8px;width:240px;color:var(--ink)}.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.toolbar{display:flex;gap:7px;padding:13px 17px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}.tab{border:0;background:none;padding:8px 11px;border-radius:6px;color:#7e8981;font-size:12px}.tab.active{background:#eaf2e8;color:#2f624b;font-weight:600}.sortnote{margin-left:auto;font-size:11px;color:#839087}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{background:#fafbf8;color:#859087;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:600;padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}td{padding:17px 18px;border-bottom:1px solid #edf0ea;font-size:12px}tbody tr:hover{background:#fbfcf8}tr:last-child td{border:0}.client{font-weight:650;letter-spacing:.1px}.client small{display:block;color:#99a198;font-size:10px;font-weight:400;margin-top:5px}.date{font-weight:600}.date small{font-size:11px;color:#8e988d;margin-top:5px;display:block}.badge{padding:5px 8px;border-radius:5px;background:#edf4e9;color:#50734a;font-size:10px}.badge.warn{background:#fff0d6;color:#9b6d18}.badge.old{background:#f0f1ed;color:#82897b}.rowactions{display:flex;gap:9px}.iconbtn{border:0;background:none;color:#507d68;text-decoration:none;padding:4px;font-size:11px}.iconbtn:hover{text-decoration:underline}.iconbtn.delete{color:#a23333}.client .delete{display:inline-flex;margin-top:9px;padding:6px 10px;border:1px solid #e7bcbc;border-radius:6px;background:#fff3f3;font-weight:600}.client .delete:hover{background:#ffe4e4;text-decoration:none}.empty{padding:65px 20px;text-align:center;color:#8d9789}.foot{display:flex;justify-content:space-between;margin-top:17px;color:#8c978a;font-size:11px}.notice{background:#fff1d9;color:#865f23;border-radius:8px;padding:12px 16px;margin-bottom:18px;line-height:1.6;display:none}.notice.show{display:block}dialog{border:0;border-radius:15px;padding:28px;width:min(650px,94vw);color:var(--ink);box-shadow:0 25px 100px #12392d30}dialog::backdrop{background:#143e3870;backdrop-filter:blur(3px)}dialog h2{margin-bottom:8px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:23px}.field label{display:block;color:#7d897d;font-size:11px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #d6dfd2;border-radius:7px;background:#fff;color:var(--ink)}.field.full{grid-column:1/-1}.checks{display:flex;gap:20px;margin:17px 0;font-size:12px}.dialogactions{display:flex;justify-content:space-between;gap:10px;margin-top:23px}.error{color:#a23333;margin-top:10px;font-size:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#173e35;color:white;border-radius:10px;padding:15px 22px;box-shadow:0 10px 40px #1233;max-width:85vw;z-index:20;display:none;line-height:1.5}.toast.show{display:block}.progress{display:none;margin-top:10px;color:#377257;font-size:12px}.progress.show{display:block}.backupnote{font-size:11px;color:#8c978a;margin-top:12px}.menu-toggle{display:none}
+@media(min-width:1500px){main{padding:38px 55px}}@media(max-width:1100px){aside{width:200px;padding:25px 15px}.app{grid-template-columns:200px minmax(0,1fr)}main{padding:25px}.intro{align-items:start;flex-direction:column}.stats{gap:10px}.stat{padding:15px}.tools .search{width:185px}.drop{padding:20px;gap:12px}.drop .btn{display:none}}@media(max-width:760px){.app{display:block}aside{position:relative;height:auto;width:auto;padding:15px;display:none}aside.open{display:block}.sidefoot{display:none}.tagline{margin-bottom:15px}.menu-toggle{display:inline-flex}main{padding:18px 14px}.topline{gap:9px}.intro{margin-top:22px}h1{font-size:28px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:25px}.sectionhead{align-items:start;gap:12px;flex-direction:column}.tools{width:100%}.search{flex:1;width:auto!important}.drop{padding:17px}.drop p{font-size:11px}.dropicon{width:37px;height:37px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.foot{line-height:1.8;flex-direction:column}.sortnote{display:none}}
+.dossier-list{max-height:48vh;overflow:auto}
+.dossier-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #e1e8e3}
+.dossier-row strong{display:block}.dossier-row input[type=file]{max-width:100%}
+.dossier-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dossier-filters[hidden]{display:none}
+.rowactions{flex-wrap:wrap}
+.dossier-badge{display:inline-block;font-weight:650;font-size:11px}
+select.dossier-badge{border:1px solid #d6dfd2;cursor:pointer;max-width:100%}
+.dossier-badge.new{background:#eef1f4;color:#4e5c67}
+.dossier-badge.waiting{background:#fff0d6;color:#79510f}
+.dossier-badge.complete{background:#e5f3e7;color:#2e6737}
+.dossier-filters select,.dossier-filters input{min-width:0;max-width:100%;border:1px solid #d6e2da;border-radius:8px;padding:8px;background:white}
+.dossier-doc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dossier-file{overflow-wrap:anywhere;display:block;max-width:340px}
+.dossier-row .iconbtn.delete{margin:0}
+dialog#dossierDialog{width:min(700px,calc(100% - 24px));max-height:90vh;overflow:auto}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="app"><aside id="sidebar"><div class="logo">rdv<span>.</span></div><div class="tagline">VOTRE AGENDA VISA</div><button class="nav active" id="allCountries">▦ <span>Tous les rendez-vous</span><span class="count" id="navCount">0</span></button><div class="navlabel">DESTINATIONS</div><div class="countries" id="countries"></div><div class="navlabel">VOTRE ESPACE</div><button class="nav" id="dossiersNav">▤ Dossiers clients</button><button class="nav" id="archiveNav">◷ Archives <span class="count" id="archiveCount">0</span></button><button class="nav" id="reviewNav">◇ À vérifier <span class="count" id="reviewCount">0</span></button><div class="sidefoot"><span class="statusdot"></span><span id="sync" role="status">Offline</span><br><span id="identity"></span><br><button class="iconbtn" style="color:#b4cdc4;padding:10px 0" id="stopApp">Déconnexion</button><button class="iconbtn" id="passwordButton" style="color:#b4cdc4">Mot de passe</button><button class="iconbtn" id="accountsButton" style="color:#b4cdc4" hidden>Utilisateurs</button></div></aside>
+<main><div class="topline"><button class="btn menu-toggle" id="menu">☰</button><div><strong>Espace de travail</strong> / Rendez-vous</div><span class="local">● Espace partagé</span></div><div class="intro"><div><h1 id="pageTitle">Les prochains départs commencent ici.</h1><p>Vos clients, leurs destinations et leurs rendez-vous, au même endroit.</p></div><div class="actions"><a class="btn" href="/api/export">↓ Export Excel</a><button class="btn primary" id="addManual">＋ Nouveau rendez-vous</button></div></div>
+<div class="stats"><div class="stat"><span>Rendez-vous à venir</span><strong id="statUpcoming">—</strong><small>Hors archives</small></div><div class="stat"><span>Dans les 7 jours</span><strong id="statWeek">—</strong><small>Aujourd’hui inclus</small></div><div class="stat"><span>Destinations</span><strong id="statCountries">—</strong><small>Pays avec un rendez-vous à venir</small></div><div class="stat"><span>À vérifier</span><strong id="statReview">—</strong><small>Informations à confirmer</small></div></div>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Importer des confirmations PDF"><div class="dropicon">↥</div><div><h3>Glissez vos confirmations PDF ici</h3><p>Nom, pays, date et heure sont lus automatiquement. Plusieurs fichiers acceptés.</p><div class="progress" id="progress" aria-live="polite"></div></div><button class="btn" id="pickFiles">Parcourir les fichiers</button><input type="file" accept="application/pdf,.pdf" multiple hidden id="fileInput"></div>
+<p id="onlineStats" aria-live="polite"></p><details id="activity" hidden><summary>Journal des opérations</summary><ol id="activityItems"></ol><button class="btn" id="activityMore">Charger plus</button></details><div class="notice" id="notice"></div><div class="sectionhead"><h2 id="listTitle">Tous les rendez-vous</h2><div class="tools"><input class="search" id="search" placeholder="Rechercher un client, une référence…" aria-label="Rechercher"><a class="btn" id="backupButton" hidden href="/api/backup" title="Télécharger les données et PDF">Sauvegarder</a></div></div><div class="panel"><div class="toolbar"><button class="tab active" data-mode="upcoming">À venir</button><button class="tab" data-mode="review">À vérifier</button><button class="tab" data-mode="archive">Archives</button><button class="tab" id="lastImport" data-mode="imported" hidden>Dernier import</button><span class="sortnote">Triés du plus proche au plus lointain</span></div><div class="tablewrap"><table><thead><tr><th>Client</th><th>État du dossier</th><th>Destination</th><th>Rendez-vous</th><th>Centre</th><th>Statut</th><th>Documents et actions</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Aucun rendez-vous dans cette vue.</div></div></div><div class="foot"><span id="resultCount"></span><span id="asof"></span></div><div class="backupnote">Export Excel : fichier CSV compatible Excel. La sauvegarde ZIP contient les rendez-vous, les dossiers clients et leurs PDF.</div>
+</main></div>
+<dialog id="editor"><form id="form"><h2 id="dialogTitle">Nouveau rendez-vous</h2><p>Vérifiez les informations avec la confirmation PDF.</p><input type="hidden" id="editId"><div class="formgrid"><div class="field full"><label for="fName">Client *</label><input id="fName" required maxlength="200"></div><div class="field"><label for="fCountry">Pays *</label><input id="fCountry" list="countryList" required maxlength="100"><datalist id="countryList"></datalist></div><div class="field"><label for="fCity">Centre / ville</label><input id="fCity" maxlength="200"></div><div class="field"><label for="fDate">Date du rendez-vous *</label><input id="fDate" type="date" required></div><div class="field"><label for="fTime">Heure *</label><input id="fTime" type="time" required></div><div class="field"><label for="fPassport">Passeport</label><input id="fPassport" maxlength="100"></div><div class="field"><label for="fReference">Référence</label><input id="fReference" maxlength="150"></div><div class="field full"><label for="fVisa">Catégorie de visa</label><input id="fVisa" maxlength="200"></div><div class="field full"><label for="fNote">Notes / information à confirmer</label><textarea id="fNote" rows="2"></textarea></div></div><div class="checks"><label><input id="fReview" type="checkbox"> À vérifier</label><label><input id="fArchived" type="checkbox"> Archivé</label></div><div id="formError" class="error" role="alert"></div><div class="dialogactions"><a class="btn" id="editorPdf" target="_blank" rel="noopener">Ouvrir le PDF</a><div class="actions"><button class="btn" type="button" id="cancel">Annuler</button><button class="btn primary" type="submit" id="save">Enregistrer</button></div></div></form></dialog><dialog id="dossierDialog">
+<h2 id="dossierTitle">Dossiers clients</h2>
+<p id="dossierSubtitle"></p>
+<div class="dossier-filters" id="dossierFilters">
+<input id="dossierSearch" type="search" placeholder="Nom ou passeport" aria-label="Nom ou passeport">
+<select id="dossierCountry" aria-label="Pays"></select>
+<select id="dossierStatus" aria-label="État du dossier"><option value="">Tous les états</option><option value="complete">Complet</option><option value="waiting">En attente</option><option value="new">Non commencé</option></select>
+</div>
+<div id="dossierControls" hidden>
+<div class="dossier-row">
+<label for="dossierState">État du dossier</label>
+<select id="dossierState"><option value="complete">Complet</option><option value="waiting">En attente</option><option value="new">Non commencé</option></select>
+<button class="btn" type="button" id="openFolder">Télécharger le dossier</button>
+</div>
+
+</div>
+<div id="dossierRows" class="dossier-list"></div>
+<p id="dossierError" class="error" role="alert"></p>
+<div class="dialogactions"><button class="btn" type="button" id="dossierBack">Tous les dossiers</button><button class="btn" type="button" id="dossierClose">Fermer</button></div>
+</dialog><div class="toast" id="toast" role="status"></div>
+<dialog id="accountDialog"><form id="accountForm">
+<h2>Utilisateurs</h2><label>Compte <select id="accountSelect"></select></label>
+<label>Identifiant <input id="accountName" required pattern="[a-zA-Z0-9_.\-]{3,64}"></label>
+<label>Mot de passe <input id="accountPassword" type="password" autocomplete="new-password" minlength="12" maxlength="256"></label>
+<label>Rôle <select id="accountRole"><option>USER</option><option>ADMIN</option></select></label>
+<label>Pays autorisés, séparés par des virgules <input id="accountCountries"></label>
+<label><input id="accountActive" type="checkbox" checked> Actif</label>
+<label><input id="accountEdit" type="checkbox"> Modifier les rendez-vous</label>
+<label><input id="accountUpload" type="checkbox"> Ajouter ou remplacer des PDF</label>
+<p id="accountError" role="status"></p><button class="btn" type="submit">Enregistrer</button>
+<button class="btn" type="button" id="accountDelete">Supprimer</button>
+<button class="btn" type="button" id="accountClose">Fermer</button></form></dialog>
+<dialog id="passwordDialog"><form id="passwordForm"><h2>Changer le mot de passe</h2>
+<label>Mot de passe actuel <input id="passwordOld" type="password" autocomplete="current-password" required></label>
+<label>Nouveau mot de passe <input id="passwordNew" type="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<p id="passwordError" role="status"></p><button class="btn" type="submit">Enregistrer</button>
+<button class="btn" type="button" id="passwordClose">Fermer</button></form></dialog>
+<input id="confirmationFile" type="file" accept="application/pdf,.pdf" hidden>
+<script>
+let state={rows:[],today:''},country='',mode='upcoming',busy=false;
+let importedIds = new Set();
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flags={'Croatie':'🇭🇷','Suède':'🇸🇪','Malte':'🇲🇹','Autriche':'🇦🇹','France':'🇫🇷','Espagne':'🇪🇸','Italie':'🇮🇹','Allemagne':'🇩🇪','Portugal':'🇵🇹','Suisse':'🇨🇭','Belgique':'🇧🇪','Pays-Bas':'🇳🇱'};
+const flag=c=>['Croatie','Suède','Malte','Autriche'].includes(c)?'<img class="flagimg" src="/flags/'+encodeURIComponent(c)+'.png" alt="'+esc(c)+'">':(flags[c]||'🌐');
+const old=r=>r.archived||(r.date&&r.date<state.today), dateLabel=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'Date à compléter';
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.remove('show'),6000)}
+let refreshRequest = 0;
+async function api(path, payload) {
+ const request = payload === undefined ? {} : {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({revision: state.revision, ...payload})
+ };
+ const response = await fetch(path, request);
+ if (response.status === 401) location.replace('/login');
+ const data = await response.json().catch(() => ({}));
+ if (!response.ok) {
+  if (response.status === 409 && payload !== undefined) await refresh().catch(() => {});
+  throw Error(data.error || 'Action impossible');
+ }
+ return data;
+}
+async function refresh(notify = false) {
+ const request = ++refreshRequest;
+ const next = await api('/api/state');
+ if (request !== refreshRequest) return;
+ const changed = state.revision !== undefined && next.revision !== state.revision;
+ const previous = state;
+ state = next;
+ render();
+ if ($('dossierDialog').open && !dossierBusy && changed) renderDossiers();
+ if (notify && changed && JSON.stringify([previous.rows, previous.dossiers]) !== JSON.stringify([next.rows, next.dossiers])) {
+  toast('Rendez-vous ou dossier mis à jour.');
+ }
+}
+function setMode(value){mode=value;render()}
+function pdfLinks(url) {
+ const href = esc(url);
+ return `<a class="iconbtn" href="${href}" target="_blank" rel="noopener">Ouvrir PDF ↗</a>
+ <a class="iconbtn" href="${href}" download>Télécharger</a>`;
+}
+function render(){
+ $('identity').textContent = state.username;
+ $('backupButton').hidden = $('accountsButton').hidden = $('activity').hidden = !state.admin;
+ $('addManual').hidden = !state.edit;
+ $('drop').hidden = !state.upload;
+ const pdfs = new Set(state.rows.filter(r => r.pdf).map(r => 'pdfs/' + r.pdf));
+ for (const d of Object.values(state.dossiers)) {
+  for (const item of Object.values(d.documents)) pdfs.add('documents/' + item.file);
+ }
+ $('onlineStats').textContent = `${state.online} utilisateur(s) en ligne · ${state.rows.length} rendez-vous · ${pdfs.size} PDF actifs`;
+ if (!$('activity').open) renderActivity(state.recent);
+
+ const upcoming=state.rows.filter(r=>!old(r)&&r.date),review=state.rows.filter(r=>r.review&&!old(r)),archived=state.rows.filter(old),end=new Date(state.today+'T12:00:00');end.setDate(end.getDate()+7);const endDate=end.toISOString().slice(0,10);
+ $('statUpcoming').textContent=upcoming.length;$('statWeek').textContent=upcoming.filter(r=>r.date<endDate).length;$('statCountries').textContent=new Set(upcoming.map(r=>r.country).filter(Boolean)).size;$('statReview').textContent=review.length;
+ $('navCount').textContent=upcoming.length;$('archiveCount').textContent=archived.length;$('reviewCount').textContent=review.length;
+ const names=[...new Set(state.rows.map(r=>r.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ $('countries').innerHTML=names.map(c=>`<button class="nav ${country===c?'active':''}" data-country="${esc(c)}"><span class="flag">${flag(c)}</span><span>${esc(c)}</span><span class="count">${upcoming.filter(r=>r.country===c).length}</span></button>`).join('');
+ document.querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{country=b.dataset.country;render()});
+ $('allCountries').classList.toggle('active',!country&&mode==='upcoming');$('archiveNav').classList.toggle('active',mode==='archive');$('reviewNav').classList.toggle('active',mode==='review');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',mode===b.dataset.mode));
+ $('listTitle').textContent=(country?country+' · ':'')+({upcoming:'Rendez-vous à venir',review:'Informations à vérifier',archive:'Archives',imported:'Dernier import'}[mode]);
+ const q=$('search').value.toLocaleLowerCase('fr');
+ let rows=state.rows.filter(r=>(!country||r.country===country)&&(mode==='imported'?importedIds.has(r.id):mode==='archive'?old(r):mode==='review'?r.review&&!old(r):!old(r))&&(!q||[r.name,r.reference,r.passport,r.country,r.city].some(v=>(v||'').toLocaleLowerCase('fr').includes(q))));
+ rows.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||'')||a.name.localeCompare(b.name));
+ $('rows').innerHTML=rows.map(r=>`<tr><td class="client">${esc(r.name||'Client à compléter')}<small>${esc(r.reference||'Référence non renseignée')}</small></td><td>${dashboardDossierControl(r)}</td><td><div class="country"><span class="flag">${flag(r.country)}</span>${esc(r.country||'Pays à compléter')}</div></td><td class="date">${dateLabel(r.date)}<small>${esc(r.time||'Heure à compléter')}</small></td><td>${esc(r.city||'À compléter')}</td><td><span class="badge ${r.review?'warn':old(r)?'old':''}">${r.review?'À vérifier':old(r)?'Archivé':'À venir'}</span></td><td><div class="rowactions">${r.pdf?`${pdfLinks('/pdfs/' + encodeURIComponent(r.pdf))}`:''}<button class="iconbtn edit" data-id="${esc(r.id)}">Modifier</button><button class="iconbtn archive" data-id="${esc(r.id)}">${r.archived?'Restaurer':'Archiver'}</button>
+${r.dossier?`<button class="iconbtn open-dossier" data-id="${esc(r.dossier)}">Dossier</button>`:''}
+<button type="button" class="iconbtn delete" data-id="${esc(r.id)}" aria-label="Supprimer le rendez-vous de ${esc(r.name||'ce client')}">Supprimer</button>${state.upload ? `<button class="iconbtn confirmation" data-id="${esc(r.id)}">${r.pdf ? "Remplacer le PDF" : "Ajouter un PDF"}</button>` : ""}${state.admin && r.pdf ? `<button class="iconbtn remove-confirmation" data-id="${esc(r.id)}">Retirer le PDF</button>` : ""}</div></td></tr>`).join('');
+ $('rows').querySelectorAll('.edit, .archive').forEach(button => button.hidden = !state.edit);
+ $('rows').querySelectorAll('.delete').forEach(button => button.hidden = !state.admin);
+ $('rows').querySelectorAll('.confirmation').forEach(button => button.onclick = () => {
+  confirmation = {id: button.dataset.id, revision: state.revision};
+  $('confirmationFile').click();
+ });
+ $('rows').querySelectorAll('.remove-confirmation').forEach(button => button.onclick = async () => {
+  const revision = state.revision;
+  if (!confirm('Retirer la confirmation de ce rendez-vous ?')) return;
+  try { await api('/api/confirmation/remove', {id: button.dataset.id, revision}); await refresh(); }
+  catch (error) { toast(error.message); }
+ });
+ $('rows').querySelectorAll('.dashboard-dossier-state').forEach(select => {
+  select.disabled = !state.edit;
+  select.onchange = () => changeDossierStatus(select.dataset.id, select);
+ });
+ document.querySelectorAll('.open-dossier').forEach(b=>b.onclick=()=>openDossier(b.dataset.id));
+ document.querySelectorAll('.edit').forEach(b=>b.onclick=()=>openEditor(b.dataset.id));document.querySelectorAll('.archive').forEach(b=>b.onclick=async()=>{try{const r=state.rows.find(r=>r.id===b.dataset.id);await api('/api/archive',{id:r.id,archived:!r.archived});await refresh();toast(r.archived?'Rendez-vous restauré. Une date passée reste dans les archives.':'Rendez-vous archivé.')}catch(e){toast(e.message)}});
+ document.querySelectorAll('.delete').forEach(b=>b.onclick=async()=>{const r=state.rows.find(r=>r.id===b.dataset.id);const revision=state.revision;if(!r||!confirm('Supprimer définitivement le rendez-vous de '+(r.name||'ce client')+' ('+dateLabel(r.date)+') ?'))return;b.disabled=true;try{await api('/api/delete',{id:r.id,revision});await refresh();toast('Rendez-vous supprimé.')}catch(e){toast(e.message)}finally{b.disabled=false}});
+ $('empty').hidden=rows.length>0;$('resultCount').textContent=`${rows.length} rendez-vous affiché${rows.length>1?'s':''}`;$('asof').textContent='Mis à jour le '+dateLabel(state.today);
+ $('notice').classList.toggle('show',review.length>0&&mode!=='archive');$('notice').textContent=`${review.length} rendez-vous à vérifier. Ouvrez le PDF, corrigez les informations puis décochez « À vérifier ».`;
+ $('countryList').innerHTML=[...new Set([...Object.keys(flags),...names])].map(c=>`<option value="${esc(c)}">`).join('');
+}
+let selectedDossier = '';
+let dossierBusy = false;
+const documentCount = dossier => Object.keys(state.documentTypes || {}).filter(key => dossier.documents[key]).length;
+const dossierStatusLabels = {new: 'Non commencé', waiting: 'En attente', complete: 'Complet'};
+function dossierStatusKey(dossier) {
+ return Object.hasOwn(dossierStatusLabels, dossier?.status) ? dossier.status : 'new';
+}
+const dossierStatus = dossier => dossierStatusLabels[dossierStatusKey(dossier)];
+
+function dashboardDossierControl(row) {
+ const dossier = state.dossiers?.[row.dossier];
+ if (!dossier) return '<span class="badge dossier-badge new">Client ou pays à compléter</span>';
+ const key = dossierStatusKey(dossier);
+ const options = Object.entries(dossierStatusLabels);
+ return `<select class="badge dossier-badge dashboard-dossier-state ${key}" data-id="${esc(row.dossier)}"
+  aria-label="État du dossier de ${esc(row.name)}">
+  ${options.map(([value, label]) => `<option value="${value}" ${value === key ? 'selected' : ''}>${esc(label)}</option>`).join('')}
+ </select>`;
+}
+
+function openDossier(id = '') {
+ selectedDossier = id;
+ $('dossierError').textContent = '';
+ renderDossiers();
+ if (!$('dossierDialog').open) $('dossierDialog').showModal();
+}
+
+function renderDossiers() {
+ const dossiers = Object.entries(state.dossiers || {});
+ const selected = state.dossiers?.[selectedDossier];
+ $('dossierFilters').hidden = Boolean(selected);
+ $('dossierControls').hidden = !selected;
+ $('dossierBack').hidden = !selected;
+ if (!selected) {
+  $('dossierTitle').textContent = 'Dossiers clients';
+  $('dossierSubtitle').textContent = 'Consultez les dossiers par client et destination.';
+  const previous = $('dossierCountry').value;
+  const countries = [...new Set(dossiers.map(([, d]) => d.country))].sort((a, b) => a.localeCompare(b, 'fr'));
+  $('dossierCountry').innerHTML = '<option value="">Tous les pays</option>' +
+   countries.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join('');
+  if (countries.includes(previous)) $('dossierCountry').value = previous;
+  const countryFilter = $('dossierCountry').value;
+  const status = $('dossierStatus').value;
+  const query = $('dossierSearch').value.trim().toLocaleLowerCase('fr');
+  const visible = dossiers.filter(([, d]) =>
+   (!countryFilter || d.country === countryFilter) &&
+   (!status || dossierStatusKey(d) === status) &&
+   [d.name, d.passport].some(value => value.toLocaleLowerCase('fr').includes(query)));
+  visible.sort(([, a], [, b]) => a.country.localeCompare(b.country, 'fr') || a.name.localeCompare(b.name, 'fr'));
+  $('dossierRows').innerHTML = visible.map(([id, d]) => `<div class="dossier-row">
+   <div><strong>${esc(d.name)}</strong><small>${esc(d.country)}${d.passport ? ' · ' + esc(d.passport) : ''}</small></div>
+   <span class="badge ${dossierStatusKey(d) !== 'complete' ? 'warn' : ''}">${dossierStatus(d)} · ${documentCount(d)}/${Object.keys(state.documentTypes).length}</span>
+   <button class="btn view-dossier" data-id="${esc(id)}">Ouvrir</button></div>`).join('') || '<p>Aucun dossier dans cette vue.</p>';
+  $('dossierRows').querySelectorAll('.view-dossier').forEach(button => button.onclick = () => openDossier(button.dataset.id));
+  return;
+ }
+ $('dossierTitle').textContent = selected.name + ' · ' + selected.country;
+ $('dossierState').value = dossierStatusKey(selected);
+ $('dossierState').disabled = !state.edit;
+ $('dossierSubtitle').textContent = dossierStatus(selected) + ' · ' + documentCount(selected) + '/' + Object.keys(state.documentTypes).length + ' pièces ajoutées (PDF, 20 Mo par pièce).';
+ $('dossierRows').innerHTML = Object.entries(state.documentTypes).map(([kind, label]) => {
+  const doc = selected.documents[kind];
+  return `<div class="dossier-row"><div><strong>${esc(label)}</strong><small class="dossier-file">${doc ? esc(doc.name) : 'Pièce manquante'}</small></div>
+   <div class="dossier-doc-actions">
+   ${doc ? `${pdfLinks('/documents/' + encodeURIComponent(doc.file))}` : ''}
+   <button ${state.upload ? "" : "hidden"} class="btn choose-doc" data-kind="${kind}">${doc ? 'Remplacer' : 'Ajouter un PDF'}</button>
+   <input type="file" accept="application/pdf,.pdf" id="document-${kind}" hidden>
+   ${doc && state.admin ? `<button class="iconbtn delete remove-doc" data-kind="${kind}">Retirer</button>` : ''}
+   </div></div>`;
+ }).join('');
+ $('dossierRows').querySelectorAll('.choose-doc').forEach(button => {
+  const kind = button.dataset.kind;
+  const input = $('document-' + kind);
+  button.onclick = () => { if (!dossierBusy) input.click(); };
+  input.onchange = () => {
+   const file = input.files[0];
+   input.value = '';
+   if (file) changeDocument(kind, file);
+  };
+ });
+ $('dossierRows').querySelectorAll('.remove-doc').forEach(button => button.onclick = () => {
+  if (!dossierBusy && confirm('Retirer cette pièce du dossier ?')) changeDocument(button.dataset.kind);
+ });
+}
+
+async function changeDocument(kind, file) {
+ if (dossierBusy) return;
+ dossierBusy = true;
+ $('dossierError').textContent = '';
+ $('dossierRows').querySelectorAll('button').forEach(button => button.disabled = true);
+ const id = selectedDossier;
+ const previous = state.dossiers[id].documents[kind]?.file || null;
+ try {
+  const payload = {id, kind, previous, revision: state.revision};
+  if (file) {
+   if (file.size > 20 * 1024 * 1024) throw Error('20 Mo maximum par document.');
+   payload.name = file.name;
+   payload.content = await readBase64(file);
+  }
+  await api(file ? '/api/document/save' : '/api/document/remove', payload);
+  await refresh();
+  toast(file ? 'Pièce enregistrée.' : 'Pièce retirée.');
+ } catch (error) {
+  $('dossierError').textContent = error.message;
+ } finally {
+  dossierBusy = false;
+  renderDossiers();
+ }
+}
+
+$('dossiersNav').onclick = () => openDossier();
+$('dossierBack').onclick = () => { if (!dossierBusy) openDossier(); };
+$('dossierClose').onclick = () => { if (!dossierBusy) $('dossierDialog').close(); };
+$('dossierDialog').addEventListener('cancel', event => { if (dossierBusy) event.preventDefault(); });
+$('dossierSearch').oninput = renderDossiers;
+$('dossierCountry').onchange = renderDossiers;
+$('dossierStatus').onchange = renderDossiers;
+$('openFolder').onclick = async () => {
+ location.href = '/api/dossier/' + encodeURIComponent(selectedDossier) + '/download';
+};
+let savingDossierStatus = false;
+async function changeDossierStatus(id, select) {
+ if (savingDossierStatus) {
+  select.value = dossierStatusKey(state.dossiers?.[id]);
+  return;
+ }
+ savingDossierStatus = true;
+ select.disabled = true;
+ $('dossierError').textContent = '';
+ try {
+  await api('/api/dossier/status', {id, status: select.value, revision: state.revision});
+  await refresh();
+  toast('État du dossier enregistré.');
+ } catch (error) {
+  select.value = dossierStatusKey(state.dossiers?.[id]);
+  if ($('dossierDialog').open) $('dossierError').textContent = error.message;
+  else toast(error.message);
+ } finally {
+  savingDossierStatus = false;
+  select.disabled = false;
+  if ($('dossierDialog').open) renderDossiers();
+ }
+}
+$('dossierState').onchange = event => changeDossierStatus(selectedDossier, event.target);
+let editorRevision, confirmation;
+
+const fields={name:'fName',country:'fCountry',city:'fCity',date:'fDate',time:'fTime',passport:'fPassport',reference:'fReference',visa:'fVisa',note:'fNote'};
+function openEditor(id){editorRevision=state.revision;const r=state.rows.find(r=>r.id===id)||{};$('dialogTitle').textContent=id?'Modifier le rendez-vous':'Nouveau rendez-vous';$('editId').value=id||'';for(const[k,v]of Object.entries(fields))$(v).value=r[k]||'';$('fReview').checked=!!r.review;$('fArchived').checked=!!r.archived;$('formError').textContent='';$('editorPdf').style.visibility=r.pdf?'visible':'hidden';$('editorPdf').href=r.pdf?'/pdfs/'+encodeURIComponent(r.pdf):'#';$('editor').showModal()}
+$('form').onsubmit=async e=>{e.preventDefault();const row={id:$('editId').value,review:$('fReview').checked,archived:$('fArchived').checked};for(const[k,v]of Object.entries(fields))row[k]=$(v).value;$('save').disabled=true;try{await api('/api/save',{row, revision: editorRevision});$('editor').close();await refresh();toast('Rendez-vous enregistré.')}catch(e){$('formError').textContent=e.message}finally{$('save').disabled=false}};
+$('cancel').onclick=()=>$('editor').close();$('addManual').onclick=()=>openEditor();$('allCountries').onclick=()=>{country='';mode='upcoming';render()};$('archiveNav').onclick=()=>{country='';setMode('archive')};$('reviewNav').onclick=()=>{country='';setMode('review')};$('search').oninput=render;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('menu').onclick=()=>$('sidebar').classList.toggle('open');
+function readBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(Error('Lecture du fichier impossible'));reader.readAsDataURL(file)})}
+async function importFiles(files) {
+ if (busy || !files.length) return;
+ const selected = [...files];
+ busy = true;
+ $('fileInput').disabled = $('pickFiles').disabled = true;
+ $('progress').classList.add('show');
+ let added = 0, duplicates = 0, review = 0;
+ const errors = [], ids = new Set();
+ try {
+  for (const [index, file] of selected.entries()) {
+   $('progress').textContent = `Lecture ${index + 1}/${selected.length} : ${file.name}`;
+   try {
+    if (file.size > 20 * 1024 * 1024) throw Error('20 Mo maximum');
+    const result = await api('/api/import', {name: file.name, content: await readBase64(file)});
+    await refresh();
+    added += result.added;
+    duplicates += result.duplicates;
+    review += result.review;
+    for (const id of result.ids || []) ids.add(id);
+   } catch (error) {
+    errors.push(file.name + ' : ' + error.message);
+   }
+  }
+  if (ids.size) {
+   importedIds = ids;
+   $('lastImport').hidden = false;
+   country = '';
+   $('search').value = '';
+   mode = 'imported';
+  } else if (review) {
+   country = '';
+   $('search').value = '';
+   mode = 'review';
+  }
+  await refresh();
+  toast(`${added} rendez-vous ajouté(s), ${duplicates} doublon(s), ${review} à vérifier.`);
+ } catch (error) {
+  errors.push('Actualisation impossible : ' + error.message);
+ } finally {
+  busy = false;
+  $('fileInput').disabled = $('pickFiles').disabled = false;
+  $('progress').classList.remove('show');
+  $('fileInput').value = '';
+  if (errors.length) {
+   $('notice').classList.add('show');
+   $('notice').textContent = errors.join(' · ');
+  }
+ }
+}
+$('drop').onclick=e=>{if(!busy)$('fileInput').click()};$('drop').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===$('drop')){e.preventDefault();$('fileInput').click()}};$('fileInput').onclick=e=>e.stopPropagation();$('fileInput').onchange=e=>importFiles(e.target.files);['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over')}));['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over')}));$('drop').addEventListener('drop',e=>importFiles(e.dataTransfer.files));
+$('confirmationFile').onchange = async event => {
+ const file = event.target.files[0];
+ event.target.value = '';
+ if (!file || !confirmation) return;
+ try {
+  if (file.size > 20 * 1024 * 1024) throw Error('20 Mo maximum');
+  const target = confirmation;
+  await api('/api/confirmation/save', {...target, name: file.name, content: await readBase64(file)});
+  await refresh();
+  toast('Confirmation enregistrée.');
+ } catch (error) { toast(error.message); }
+};
+$('stopApp').onclick = async () => {
+ try { await api('/api/logout', {}); location.replace('/login'); }
+ catch (error) { toast(error.message); }
+};
+$('passwordButton').onclick = () => {
+ $('passwordForm').reset();
+ $('passwordError').textContent = '';
+ $('passwordDialog').showModal();
+};
+$('passwordClose').onclick = () => $('passwordDialog').close();
+$('passwordForm').onsubmit = async event => {
+ event.preventDefault();
+ try {
+  await api('/api/password', {old: $('passwordOld').value, password: $('passwordNew').value});
+  location.replace('/login');
+ } catch (error) { $('passwordError').textContent = error.message; }
+};
+let accountList = [];
+async function loadAccounts() {
+ accountList = (await api('/api/accounts')).accounts.filter(user => user.username !== state.username);
+ $('accountSelect').replaceChildren(new Option('Nouveau compte', ''),
+  ...accountList.map(user => new Option(user.username, user.username)));
+ $('accountSelect').onchange();
+}
+$('accountSelect').onchange = () => {
+ const user = accountList.find(user => user.username === $('accountSelect').value);
+ $('accountName').value = user?.username || '';
+ $('accountName').readOnly = Boolean(user);
+ $('accountPassword').value = '';
+ $('accountPassword').required = !user;
+ $('accountRole').value = user?.role || 'USER';
+ $('accountCountries').value = user?.countries.join(', ') || '';
+ $('accountActive').checked = user?.active ?? true;
+ $('accountEdit').checked = user?.edit ?? false;
+ $('accountUpload').checked = user?.upload ?? false;
+ $('accountDelete').hidden = !user;
+ $('accountError').textContent = '';
+};
+$('accountsButton').onclick = async () => {
+ try { await loadAccounts(); $('accountDialog').showModal(); }
+ catch (error) { toast(error.message); }
+};
+$('accountClose').onclick = () => $('accountDialog').close();
+$('accountForm').onsubmit = async event => {
+ event.preventDefault();
+ try {
+  await api('/api/accounts', {
+   operation: $('accountName').readOnly ? 'update' : 'create',
+   username: $('accountName').value, password: $('accountPassword').value,
+   role: $('accountRole').value, countries: $('accountCountries').value.split(',').map(x => x.trim()).filter(Boolean),
+   active: $('accountActive').checked, edit: $('accountEdit').checked, upload: $('accountUpload').checked
+  });
+  await loadAccounts();
+  $('accountError').textContent = 'Compte enregistré.';
+ } catch (error) { $('accountError').textContent = error.message; }
+};
+$('accountDelete').onclick = async () => {
+ if (!confirm('Supprimer ce compte ?')) return;
+ try {
+  await api('/api/accounts', {operation: 'delete', username: $('accountSelect').value});
+  await loadAccounts();
+ } catch (error) { $('accountError').textContent = error.message; }
+};
+let auditCursor = null;
+function renderActivity(events, append = false) {
+ if (!append) $('activityItems').replaceChildren();
+ for (const event of events) {
+  const item = document.createElement('li');
+  item.textContent = `${new Date(event.happened).toLocaleString('fr-FR')} · ${event.actor} · ${event.action}${event.target ? ' · ' + event.target : ''}`;
+  $('activityItems').append(item);
+ }
+ auditCursor = events.at(-1)?.id;
+ $('activityMore').hidden = !auditCursor;
+}
+$('activity').ontoggle = async () => {
+ if (!$('activity').open) return;
+ try { renderActivity((await api('/api/audit')).events); } catch (error) { toast(error.message); }
+};
+$('activityMore').onclick = async () => {
+ try { renderActivity((await api('/api/audit?before=' + auditCursor)).events, true); }
+ catch (error) { toast(error.message); }
+};
+const events = new EventSource('/api/events');
+events.onmessage = async () => {
+ try { await refresh(true); $('sync').textContent = 'Online'; }
+ catch (error) { $('sync').textContent = 'Offline'; }
+};
+events.onerror = () => $('sync').textContent = 'Offline';
+events.addEventListener('expired', () => location.replace('/login'));
+refresh().catch(error => toast(error.message));
+</script></body></html>
+
